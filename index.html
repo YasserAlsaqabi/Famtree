@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شجرة عائلة فهد الصالح الصقعبي</title>
+<meta name="theme-color" content="#1d2a3f">
+<style>
+@font-face{font-family:Cairo;src:url(fonts/Cairo-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/Cairo-ExtraBold.ttf) format("truetype");font-weight:800;font-display:swap}
+:root{
+  --ink:#1d2a3f; --ink2:#2c3d5a; --sand:#f5efe4; --paper:#fffdf9;
+  --copper:#b8743e; --copper2:#d9a46f; --line:#e4d8c4; --muted:#7a7468;
+  --m:#2c3d5a; --f:#a85b4a;
+  --g1:#b8743e; --g2:#4f7a6a; --g3:#7a5fa0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Cairo,sans-serif;background:var(--sand);color:var(--ink);min-height:100vh;
+  background-image:radial-gradient(#e7dcc8 1px,transparent 1px);background-size:22px 22px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* الهيدر */
+header{background:var(--ink);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px 70px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:auto -60px -120px auto;width:260px;height:260px;border-radius:50%;
+  border:38px solid rgba(217,164,111,.08)}
+header::after{content:"";position:absolute;left:-40px;top:-50px;width:180px;height:180px;border-radius:50%;
+  border:26px solid rgba(217,164,111,.06)}
+.eyebrow{font-size:13px;color:var(--copper2);font-weight:600;letter-spacing:.5px}
+h1{font-size:27px;font-weight:800;line-height:1.35;margin-top:2px}
+.sub{font-size:14px;color:#c8cfdb;margin-top:4px}
+
+/* بطاقة الجد */
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 120px}
+.root{margin-top:-48px;position:relative;z-index:2;background:var(--paper);border-radius:22px;padding:18px;
+  box-shadow:0 12px 30px rgba(29,42,63,.14);border:1px solid var(--line)}
+.root-top{display:flex;align-items:center;gap:14px}
+.crest{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--copper),#8e5328);
+  display:grid;place-items:center;flex-shrink:0;color:#fff;font-size:24px;font-weight:800}
+.root h2{font-size:20px;font-weight:800}
+.root .wives{font-size:13px;color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--sand);border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--ink);line-height:1.2}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* البحث والأدوات */
+.tools{position:sticky;top:0;z-index:5;padding:12px 0 10px;background:linear-gradient(var(--sand) 80%,transparent)}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;height:50px}
+.search:focus-within{border-color:var(--copper)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search input{flex:1;border:0;outline:0;background:none;font-family:inherit;font-size:16px;color:var(--ink)}
+.search svg{flex-shrink:0;color:var(--copper)}
+.clear{font-size:20px;color:var(--muted);display:none;padding:4px}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700}
+.chip:active{background:var(--ink);color:#fff}
+.found{margin-inline-start:auto;font-size:13px;color:var(--muted);font-weight:600}
+
+/* مفتاح الألوان */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 2px 12px;font-weight:600}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+
+/* الشجرة */
+.branch{display:flex;flex-direction:column;gap:8px}
+.kids{margin-inline-start:16px;padding-inline-start:14px;border-inline-start:2px solid var(--line);margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.node.closed>.kids{display:none}
+.card{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;position:relative}
+.kids>.node>.card::before{content:"";position:absolute;right:-16px;top:50%;width:14px;height:2px;background:var(--line)}
+.bar{width:5px;align-self:stretch;border-radius:4px;flex-shrink:0}
+.g1>.card .bar{background:var(--g1)} .g2>.card .bar{background:var(--g2)} .g3>.card .bar{background:var(--g3)}
+.g1>.card{padding:13px 12px;box-shadow:0 3px 10px rgba(29,42,63,.06)}
+.g1>.card .name{font-size:18px}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:16px;display:flex;align-items:center;gap:7px}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:0 7px;line-height:20px}
+.tag.m{background:#e6ebf3;color:var(--m)} .tag.f{background:#f6e6e1;color:var(--f)}
+.spouse{font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spouse em{font-style:normal;color:var(--copper);font-weight:700}
+.toggle{display:flex;align-items:center;gap:4px;background:var(--sand);border-radius:10px;padding:5px 9px;font-size:12.5px;font-weight:700;color:var(--ink2);flex-shrink:0}
+.toggle svg{transition:transform .2s}
+.node.closed>.card .toggle svg{transform:rotate(90deg)}
+.hit>.card{border-color:var(--copper);background:#fff6ea;box-shadow:0 0 0 3px rgba(184,116,62,.18)}
+.dim{opacity:.35}
+.empty{text-align:center;color:var(--muted);padding:30px 0;display:none}
+
+/* نافذة التفاصيل */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,28,42,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--paper);border-radius:24px 24px 0 0;
+  padding:12px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.3s cubic-bezier(.2,.8,.2,1);max-width:720px;margin:0 auto}
+.open .sheet-bg{opacity:1;pointer-events:auto} .open .sheet{transform:none}
+.grip{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:24px;font-weight:800}
+.sheet .gen{font-size:13px;font-weight:700;margin-top:2px}
+.lineage{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0;font-size:13.5px;font-weight:700}
+.lineage span{background:var(--sand);border-radius:8px;padding:3px 9px}
+.lineage b{color:var(--copper);font-weight:800}
+.facts{display:grid;gap:8px}
+.fact{display:flex;justify-content:space-between;background:var(--sand);border-radius:12px;padding:10px 14px;font-size:14px}
+.fact span{color:var(--muted);font-weight:600} .fact b{font-weight:700}
+
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
+
+@media print{
+  body{background:#fff} header{padding-bottom:20px} .tools,.legend,.toggle,.sheet,.sheet-bg{display:none!important}
+  .root{margin-top:14px;box-shadow:none} .node.closed>.kids{display:flex!important} .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">سجل الأسرة والأبناء والأحفاد</div>
+  <h1>شجرة عائلة فهد الصالح الصقعبي</h1>
+  <div class="sub">اضغط على أي اسم لتعرف نسبه في العائلة</div>
+</header>
+
+<div class="wrap">
+  <section class="root">
+    <div class="root-top">
+      <div class="crest">ف</div>
+      <div>
+        <h2>فهد الصالح الصقعبي</h2>
+        <div class="wives">رقية الغليقة • منيرة الصقعبي</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0</b><span>إجمالي الأفراد</span></div>
+      <div class="stat"><b id="s1">0</b><span>الأبناء والبنات</span></div>
+      <div class="stat"><b id="s2">0</b><span>الأحفاد</span></div>
+      <div class="stat"><b id="s3">0</b><span>أبناء الأحفاد</span></div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث عن اسم أو زوج أو زوجة…" autocomplete="off">
+      <button class="clear" id="clear" aria-label="مسح">×</button>
+    </label>
+    <div class="row">
+      <button class="chip" id="expand">فتح الكل</button>
+      <button class="chip" id="collapse">طي الكل</button>
+      <button class="chip" onclick="window.print()">طباعة</button>
+      <span class="found" id="found"></span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--g1)"></i>الأبناء والبنات</span>
+    <span><i style="background:var(--g2)"></i>الأحفاد</span>
+    <span><i style="background:var(--g3)"></i>أبناء الأحفاد</span>
+  </div>
+
+  <div class="branch" id="tree"></div>
+  <div class="empty" id="empty">ما لقينا اسم مطابق</div>
+  <footer>شجرة عائلة الصقعبي</footer>
+</div>
+
+<div id="sheetWrap">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const GEN = ["", "من الأبناء والبنات", "من الأحفاد", "من أبناء الأحفاد"];
+const GCOL = ["", "var(--g1)", "var(--g2)", "var(--g3)"];
+const all = [];
+const counts = [0,0,0,0];
+const norm = s => (s||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ً-ّْ]/g,"").replace(/\s+/g,"");
+
+function build(p, gen, path, parentEl){
+  const el = document.createElement("div");
+  el.className = "node g" + gen + (gen >= 1 ? " closed" : "");
+  const kids = p.c || [];
+  const spLabel = p.g === "f" ? "الزوج" : "الزوجة";
+  el.innerHTML = `
+    <div class="card">
+      <span class="bar"></span>
+      <div class="info">
+        <div class="name">${p.n}<span class="tag ${p.g}">${p.g==="m"?"ابن":"بنت"}</span></div>
+        ${p.s ? `<div class="spouse"><em>${spLabel}:</em> ${p.s}</div>` : ""}
+      </div>
+      ${kids.length ? `<button class="toggle">${kids.length}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}
+    </div>`;
+  const rec = { p, gen, path:[...path, p.n], el };
+  all.push(rec); counts[gen]++;
+  el.querySelector(".card").addEventListener("click", e => {
+    if (e.target.closest(".toggle")) el.classList.toggle("closed");
+    else showSheet(rec);
+  });
+  if (kids.length){
+    const box = document.createElement("div"); box.className = "kids";
+    kids.forEach(k => build(k, gen+1, rec.path, box));
+    el.appendChild(box);
+  }
+  parentEl.appendChild(el);
+}
+
+FAMILY.c.forEach(k => build(k, 1, ["فهد"], document.getElementById("tree")));
+const total = all.length + 1;
+sAll.textContent = total; s1.textContent = counts[1]; s2.textContent = counts[2]; s3.textContent = counts[3];
+
+function countDesc(p){ return (p.c||[]).reduce((a,k)=>a+1+countDesc(k),0); }
+
+function showSheet(r){
+  const p = r.p, sp = p.g==="f" ? "الزوج" : "الزوجة";
+  const sons = (p.c||[]).filter(k=>k.g==="m").length, dau = (p.c||[]).filter(k=>k.g==="f").length;
+  sheet.innerHTML = `<div class="grip"></div>
+    <h3>${p.n}</h3>
+    <div class="gen" style="color:${GCOL[r.gen]}">${p.g==="m"?"ابن":"بنت"} • ${GEN[r.gen]}</div>
+    <div class="lineage">${r.path.map((n,i)=> i===r.path.length-1 ? `<span><b>${n}</b></span>` : `<span>${n}</span>‹`).join("")}</div>
+    <div class="facts">
+      ${p.s ? `<div class="fact"><span>${sp}</span><b>${p.s}</b></div>` : ""}
+      <div class="fact"><span>الأبناء</span><b>${sons}</b></div>
+      <div class="fact"><span>البنات</span><b>${dau}</b></div>
+      ${countDesc(p) > sons+dau ? `<div class="fact"><span>كل الذرية</span><b>${countDesc(p)}</b></div>` : ""}
+    </div>`;
+  sheetWrap.classList.add("open");
+}
+sheetBg.onclick = () => sheetWrap.classList.remove("open");
+
+const setAll = open => all.forEach(r => r.el.classList.toggle("closed", !open));
+expand.onclick = () => setAll(true);
+collapse.onclick = () => { q.value=""; search(); setAll(false); };
+
+function search(){
+  const t = norm(q.value);
+  clear.style.display = t ? "block" : "none";
+  all.forEach(r => r.el.classList.remove("hit","dim"));
+  empty.style.display = "none";
+  if (!t){ found.textContent = ""; return; }
+  const hits = all.filter(r => norm(r.p.n).includes(t) || norm(r.p.s).includes(t));
+  setAll(false);
+  hits.forEach(r => {
+    r.el.classList.add("hit");
+    let a = r.el.parentElement.closest(".node");
+    while (a){ a.classList.remove("closed"); a = a.parentElement.closest(".node"); }
+  });
+  found.textContent = hits.length ? `${hits.length} نتيجة` : "";
+  empty.style.display = hits.length ? "none" : "block";
+  if (hits[0]) hits[0].el.scrollIntoView({behavior:"smooth", block:"center"});
+}
+let tm; q.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(search, 250); });
+clear.onclick = e => { e.preventDefault(); q.value=""; search(); };
+</script>
+</body>
+</html>
